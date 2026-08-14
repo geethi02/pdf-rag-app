@@ -1,0 +1,34 @@
+# Exact pins. Loose version ranges make pip's resolver backtrack for thousands
+# of rounds and eventually fail with ResolutionTooDeep, so every direct
+# dependency is pinned to a combination that is known to work together.
+
+# ---- Web layer ----
+fastapi==0.141.1
+uvicorn==0.52.3
+python-multipart==0.0.32
+pydantic==2.13.4
+pydantic-settings==2.15.0
+python-dotenv==1.2.2
+
+# ---- LangChain / LangGraph core ----
+langchain==0.3.30
+langchain-core==0.3.86
+langchain-community==0.3.31
+langchain-text-splitters==0.3.11
+langgraph==1.0.1
+
+# ---- Vector store ----
+langchain-chroma==0.2.6
+chromadb==1.5.9
+
+# ---- Model provider: Google Gemini (default) ----
+langchain-google-genai==2.1.12
+
+# ---- PDF parsing ----
+pypdf==5.9.0
+
+# ---- Hybrid (keyword) search ----
+rank-bm25==0.2.2
+
+# ---- OpenAI is optional. Uncomment only if LLM_PROVIDER=openai ----
+# langchain-openai==0.2.14

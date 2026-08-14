@@ -1,0 +1,15 @@
+# Optional add-ons. The app runs fine without these — the relevant features
+# switch themselves off (see app/reranker.py, app/tools.py).
+
+# Test suite
+pytest==8.4.2
+httpx==0.28.1
+
+# Cross-encoder reranking (RERANKER_ENABLED=true) - large download (~500 MB)
+# sentence-transformers==3.4.1
+
+# Web-search fallback tool (ENABLE_WEB_FALLBACK=true)
+# duckduckgo-search==7.5.3
+
+# Local, key-free embeddings (EMBEDDING_PROVIDER=huggingface)
+# langchain-huggingface==0.1.2

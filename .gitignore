@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets
+.env
+
+# Local artefacts
+storage/
+chroma/
+*.sqlite3
+eval_results.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
