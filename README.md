@@ -27,7 +27,7 @@ project is runnable immediately after adding an API key.
 | Embedding generation | Gemini `gemini-embedding-001` (or OpenAI / local HF) |
 | Vector database | Chroma, persisted to disk, cosine distance |
 | Similarity search | Dense vectors **fused with BM25 keyword search** (RRF) |
-| Answer generation | Gemini 2.0 Flash over retrieved context only |
+| Answer generation | Gemini 3.5 Flash over retrieved context only |
 | Source reference | Page number + chunk id + snippet + score, per source |
 
 ### Workflow (LangGraph)
@@ -65,6 +65,7 @@ pdf-rag-app/
 ├── scripts/
 │   ├── ingest.py           # build the index from the CLI
 │   ├── evaluate.py         # evaluation metrics harness
+│   ├── list_models.py      # list models the current API key can reach
 │   └── demo_requests.sh    # curl demo of every endpoint
 ├── tests/                  # 14 tests, no API key required
 ├── data/rag_survey.pdf     # the indexed document
@@ -79,10 +80,10 @@ pdf-rag-app/
 
 | Layer | Choice | Why |
 |---|---|---|
-| Orchestration | **LangGraph** 0.2+ | Conditional routing and per-node state that a linear chain cannot express |
+| Orchestration | **LangGraph** 1.0 | Conditional routing and per-node state that a linear chain cannot express |
 | Framework | **LangChain** 0.3 | Loaders, splitters, retrievers, prompt/model composition |
 | API | **FastAPI** + Uvicorn | Async server, automatic OpenAPI docs, Pydantic validation |
-| LLM | **Gemini 2.0 Flash** (OpenAI GPT-4o-mini supported) | Free tier, low latency, long context |
+| LLM | **Gemini 3.5 Flash** (OpenAI GPT-4o-mini supported) | Free tier, low latency, long context |
 | Embeddings | **gemini-embedding-001** (768-dim via MRL) | Strong retrieval quality, matches the LLM provider |
 | Vector DB | **Chroma** (persistent) | Zero-config, embedded, no server to run |
 | Keyword search | **BM25** (`rank-bm25`) | Exact-token recall for acronyms the embeddings blur |
@@ -100,7 +101,7 @@ pdf-rag-app/
 ### Install
 
 ```bash
-git clone https://github.com/<your-username>/pdf-rag-app.git
+git clone https://github.com/geethi02/pdf-rag-app.git
 cd pdf-rag-app
 
 python -m venv .venv
@@ -337,7 +338,7 @@ calls this **negative rejection** [p. 12], and the system prompt enforces it.
 
 ## 7. Model Choices and Reasons
 
-### Chat model — Gemini 2.0 Flash
+### Chat model — Gemini 3.5 Flash
 
 - **Free tier** that comfortably covers development, evaluation and a demo, which matters for an assignment that must be reproducible by a reviewer without billing setup.
 - **Low latency** (~1–2 s), so the demo video does not consist of loading spinners.
